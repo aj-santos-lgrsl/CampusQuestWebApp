@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Quest Analyzer - Interactive Data Structures Game</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Main Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">🎮 Campus Quest Analyzer</h1>
+            <div class="nav-links">
+                <button class="nav-btn" onclick="goHome()">Home</button>
+                <button class="nav-btn" onclick="showProgress()">Progress</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Quest Hub Main Menu -->
+    <div id="questHub" class="container active">
+        <div class="quest-hub-content">
+            <div class="hero-section">
+                <h2 class="hero-title">🗺️ Welcome Adventurer!</h2>
+                <p class="hero-subtitle">Choose your quest to explore campus through the lens of data structures.</p>
+            </div>
+
+            <div class="welcome-banner">
+                <div class="welcome-text">
+                    <span class="welcome-char">Y</span>
+                    <span class="welcome-char">o</span>
+                    <span class="welcome-char">u</span>
+                    <span class="welcome-char"> </span>
+                    <span class="welcome-char">s</span>
+                    <span class="welcome-char">t</span>
+                    <span class="welcome-char">a</span>
+                    <span class="welcome-char">n</span>
+                    <span class="welcome-char">d</span>
+                    <span class="welcome-char"> </span>
+                    <span class="welcome-char">a</span>
+                    <span class="welcome-char">t</span>
+                    <span class="welcome-char"> </span>
+                    <span class="welcome-char">a</span>
+                    <span class="welcome-char"> </span>
+                    <span class="welcome-char">m</span>
+                    <span class="welcome-char">a</span>
+                    <span class="welcome-char">g</span>
+                    <span class="welcome-char">n</span>
+                    <span class="welcome-char">i</span>
+                    <span class="welcome-char">f</span>
+                    <span class="welcome-char">i</span>
+                    <span class="welcome-char">c</span>
+                    <span class="welcome-char">e</span>
+                    <span class="welcome-char">n</span>
+                    <span class="welcome-char">t</span>
+                    <span class="welcome-char"> </span>
+                    <span class="welcome-char">c</span>
+                    <span class="welcome-char">a</span>
+                    <span class="welcome-char">m</span>
+                    <span class="welcome-char">p</span>
+                    <span class="welcome-char">u</span>
+                    <span class="welcome-char">s</span>
+                    <span class="welcome-char">.</span>
+                </div>
+            </div>
+
+            <div class="quest-grid">
+                <!-- Enrollment Gate -->
+                <div class="quest-card" onclick="startEnrollmentGate()">
+                    <div class="quest-icon">🎓</div>
+                    <h3>Enrollment Gate</h3>
+                    <p>Verify your Student ID using Binary Search Tree</p>
+                    <div class="difficulty">Beginner</div>
+                </div>
+
+                <!-- Campus Explorer -->
+                <div class="quest-card" onclick="startCampusExplorer()">
+                    <div class="quest-icon">🏫</div>
+                    <h3>Campus Explorer</h3>
+                    <p>Navigate campus buildings with Graph Traversal</p>
+                    <div class="difficulty">Intermediate</div>
+                </div>
+
+                <!-- Academic Arena -->
+                <div class="quest-card" onclick="startAcademicArena()">
+                    <div class="quest-icon">📊</div>
+                    <h3>Academic Arena</h3>
+                    <p>Sort grades and climb the leaderboard</p>
+                    <div class="difficulty">Intermediate</div>
+                </div>
+
+                <!-- Achievements -->
+                <div class="quest-card" onclick="showAchievements()">
+                    <div class="quest-icon">🏆</div>
+                    <h3>Achievements</h3>
+                    <p>Track your progress across all quests</p>
+                    <div class="difficulty">Special</div>
+                </div>
+            </div>
+
+            <div class="lore-section">
+                <div class="lore-text">
+                    <span class="lore-word">🌟</span>
+                    <span class="lore-word">Each</span>
+                    <span class="lore-word">building</span>
+                    <span class="lore-word">holds</span>
+                    <span class="lore-word">secrets</span>
+                    <span class="lore-word">of</span>
+                    <span class="lore-word">data</span>
+                    <span class="lore-word">structures.</span>
+                    <span class="lore-word">Will</span>
+                    <span class="lore-word">you</span>
+                    <span class="lore-word">rise</span>
+                    <span class="lore-word">to</span>
+                    <span class="lore-word">the</span>
+                    <span class="lore-word">challenge?</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Enrollment Gate Module -->
+    <div id="enrollmentGate" class="container">
+        <button class="back-btn" onclick="goHome()">← Back to Hub</button>
+        <div class="module-content">
+            <h2 class="module-title">🎓 Enrollment Gate - Binary Search Tree</h2>
+            <p class="narrative fade-in-text">Welcome adventurer! Verify your ID to enter campus.</p>
+            
+            <div class="enrollment-container">
+                <div class="enrollment-input-section">
+                    <label for="studentId">Enter your Student ID:</label>
+                    <input type="text" id="studentId" placeholder="e.g., 12345" maxlength="5">
+                    <button onclick="searchStudentId()" class="action-btn">🔍 Search ID</button>
+                    <div class="hint-text">💡 Try: 20, 30, 40, 50, 60, 70, or 80</div>
+                </div>
+
+                <div class="enrollment-output">
+                    <div id="enrollmentResult" class="result-box hidden"></div>
+                    <div id="treeVisualization" class="tree-viz-container"></div>
+                </div>
+            </div>
+
+            <div class="instructions">
+                <h4>📚 How it works:</h4>
+                <p>The system maintains a Binary Search Tree of all student IDs. Enter your ID to search for it in the tree. Watch the tree structure and see the search path highlighted!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Campus Explorer Module -->
+    <div id="campusExplorer" class="container">
+        <button class="back-btn" onclick="goHome()">← Back to Hub</button>
+        <div class="module-content">
+            <h2 class="module-title">🏫 Campus Explorer - Graph Traversal</h2>
+            <p class="narrative fade-in-text">You stand at the Main Gate. Where will you go first?</p>
+            
+            <div class="explorer-container">
+                <div class="traversal-controls">
+                    <button onclick="startDFSTraversal()" class="action-btn">🔴 DFS Tour</button>
+                    <button onclick="startBFSTraversal()" class="action-btn">🔵 BFS Tour</button>
+                    <button onclick="resetExplorer()" class="action-btn secondary">🔄 Reset</button>
+                </div>
+
+                <div class="explorer-visualization">
+                    <canvas id="campusGraph" width="800" height="600"></canvas>
+                </div>
+
+                <div class="traversal-log">
+                    <h4>Tour Log:</h4>
+                    <div id="tourLog" class="log-content">
+                        <p class="placeholder">Choose a traversal method to begin...</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="instructions">
+                <h4>📚 How it works:</h4>
+                <p><strong>DFS (Depth-First Search):</strong> Goes as deep as possible before backtracking.</p>
+                <p><strong>BFS (Breadth-First Search):</strong> Visits all neighbors before moving deeper.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Academic Arena Module -->
+    <div id="academicArena" class="container">
+        <button class="back-btn" onclick="goHome()">← Back to Hub</button>
+        <div class="module-content">
+            <h2 class="module-title">📊 Academic Arena - Sorting Algorithms</h2>
+            <p class="narrative fade-in-text">Grades are being tallied — let's see who rises to the top!</p>
+            
+            <div class="arena-container">
+                <div class="sorting-controls">
+                    <div class="input-section">
+                        <label for="gradeInput">Enter grades (comma-separated, 0-100):</label>
+                        <input type="text" id="gradeInput" placeholder="e.g., 85, 92, 78, 95" value="85, 92, 78, 95, 88, 76">
+                        <label for="gradeNames">Student names (comma-separated):</label>
+                        <input type="text" id="gradeNames" placeholder="e.g., Alice, Bob, Charlie" value="Alice, Bob, Charlie, Diana, Eve, Frank">
+                    </div>
+
+                    <div class="sort-buttons">
+                        <button onclick="startBubbleSort()" class="action-btn">🫧 Bubble Sort</button>
+                        <button onclick="startSelectionSort()" class="action-btn">🎯 Selection Sort</button>
+                        <button onclick="resetArena()" class="action-btn secondary">🔄 Reset</button>
+                    </div>
+                </div>
+
+                <div class="sorting-visualization">
+                    <canvas id="sortingCanvas" width="800" height="400"></canvas>
+                </div>
+
+                <div class="leaderboard-section">
+                    <h4>🏆 Leaderboard:</h4>
+                    <div id="leaderboard" class="leaderboard-content">
+                        <p class="placeholder">Sort to reveal the rankings...</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="instructions">
+                <h4>📚 How it works:</h4>
+                <p><strong>Bubble Sort:</strong> Compares adjacent elements and swaps if they're in wrong order. Slower but simple.</p>
+                <p><strong>Selection Sort:</strong> Finds maximum element and places it in correct position. More efficient than bubble sort.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Progress/Achievements Modal -->
+    <div id="progressModal" class="modal hidden">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal()">✕</button>
+            <h2 class="modal-title">🏆 Your Achievements</h2>
+            <div id="achievementsList" class="achievements-list">
+                <!-- Populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
